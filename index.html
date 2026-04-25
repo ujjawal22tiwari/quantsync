@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantSync</title>
+  <meta name="description" content="QuantSync helps businesses grow with high-converting websites, WhatsApp AI automation, and data-driven lead generation systems." />
+  <meta name="keywords" content="digital agency, lead generation, website design, AI automation, WhatsApp automation, Conversion Rate Optimization, B2B growth, QuantSync" />
+  <meta name="author" content="QuantSync" />
+  <meta name="robots" content="index, follow" />
+  
+  <!-- Open Graph Meta Tags (Social Media) -->
+  <meta property="og:title" content="QuantSync | Growth Systems & Automation" />
+  <meta property="og:description" content="Turn your digital presence into a measurable profit center with our elite business growth systems." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&w=1200&q=80" />
+  <meta property="og:url" content="https://quantsync.com" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QuantSync" />
+  <meta name="twitter:description" content="Accelerate your digital growth with specialized lead generation and automation." />
+  
+  <!-- Structure Data / JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "QuantSync",
+    "url": "https://quantsync.com",
+    "logo": "https://quantsync.com/quantumcore_logo.png",
+    "description": "QuantSync develops data-driven, automated growth systems, custom websites, and lead generation ad campaigns for robust business scaling.",
+    "sameAs": [
+      "https://www.linkedin.com/company/quantsync/"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="web_Q_logo.svg" />
+</head>
+<body>
+
+<!-- ============================================
+     PRELOADER
+     ============================================ -->
+<div id="preloader">
+  <div class="pre-inner">
+    <div class="pre-logo">
+      <div class="pre-q">Q</div>
+    </div>
+    <div class="pre-bar-wrap">
+      <div class="pre-bar" id="preBar"></div>
+    </div>
+    <div class="pre-text">QuantSync</div>
+  </div>
+</div>
+
+<!-- ============================================
+     EXIT-INTENT POPUP
+     ============================================ -->
+<div id="exitPopup" class="exit-popup-overlay">
+  <div class="exit-popup-box">
+    <button class="exit-popup-close" id="exitClose" aria-label="Close">✕</button>
+    <!-- Glow -->
+    <div class="exit-popup-glow"></div>
+    <!-- Tag -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span style="width:16px;height:1px;background:var(--orange);display:inline-block;"></span>
+      <span style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange-b);">Wait!</span>
+    </div>
+    <!-- Headline -->
+    <h2 style="font-family:var(--font-display);font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:12px;">Don't Leave Without<br/><span style="color:var(--orange-b);">Your Free Growth Plan.</span></h2>
+    <p style="font-size:14px;color:var(--text-2);line-height:1.75;margin-bottom:24px;max-width:380px;">Most businesses are losing leads every day without knowing why. Let us show you exactly what's broken — completely free.</p>
+    <!-- Bullets -->
+    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:28px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="color:var(--orange-b);font-size:13px;flex-shrink:0;">✓</span>
+        <span style="font-size:13px;color:var(--text-2);">30-min free strategy call</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="color:var(--orange-b);font-size:13px;flex-shrink:0;">✓</span>
+        <span style="font-size:13px;color:var(--text-2);">Custom growth audit for your business</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="color:var(--orange-b);font-size:13px;flex-shrink:0;">✓</span>
+        <span style="font-size:13px;color:var(--text-2);">No commitment, pure value</span>
+      </div>
+    </div>
+    <!-- CTAs -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-orange" id="exitCTA" style="flex:1;justify-content:center;">Get My Free Plan →</a>
+      <button id="exitDismiss" class="btn btn-outline-light" style="flex:1;justify-content:center;">Maybe Later</button>
+    </div>
+    <!-- Trust -->
+    <p style="font-size:11px;color:var(--text-3);margin-top:16px;text-align:center;">★★★★★ Trusted by 100+ businesses across 6 countries</p>
+  </div>
+</div>
+
+<div id="page-overlay"></div>
+<div id="progress-bar"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- Floating Side Buttons -->
+<div class="float-side">
+  <a href="contact.html" class="float-btn">Let's Talk</a>
+  <a href="https://wa.me/917238968662?text=🔶%20*Hi%20QuantSync!*" target="_blank" class="float-btn float-wa">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="writing-mode:horizontal-tb;transform:rotate(90deg);"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">&#10005;</button>
+  <a href="index.html">Home</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- Navbar -->
+<header class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">Q</div>
+        <span class="logo-name">QuantSync</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Collaborate With Us</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================================================
+     HERO SLIDER
+     ================================================ -->
+<section class="hero-slider" id="home">
+  <div class="hs-track" id="hsTrack">
+
+    <!-- Slide 1 -->
+    <div class="hs-slide" style="background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&w=1600&q=85');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <h1 class="hs-title">We Build Systems<br>That Generate<br><span class="hs-hl">Customers.</span></h1>
+        <p class="hs-sub">Automation, lead generation, and high-converting digital systems that work 24/7 — so you stop chasing customers and start attracting them.</p>
+        <a href="contact.html" class="hs-cta">Get Free Growth Plan &nbsp;&rarr;</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hs-slide" style="background-image:url('https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&w=1600&q=85');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <h1 class="hs-title">Turn Your Website<br>Into a Lead<br><span class="hs-hl">Machine.</span></h1>
+        <p class="hs-sub">Most websites are digital brochures. We build conversion-first systems that capture leads, build trust, and close sales — even while you sleep.</p>
+        <a href="contact.html" class="hs-cta">Start Your Project &nbsp;&rarr;</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hs-slide" style="background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&w=1600&q=85');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <h1 class="hs-title">Cut Through<br>the Noise.<br><span class="hs-hl">Get Results.</span></h1>
+        <p class="hs-sub">In a world full of digital chaos, only businesses with clarity, creativity, and strategy win. We don't just market — we make your business unforgettable.</p>
+        <a href="contact.html" class="hs-cta">Let's Build Your Success &nbsp;&rarr;</a>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="hs-slide" style="background-image:url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&w=1600&q=85');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <h1 class="hs-title">Automate Your<br>Business Growth<br><span class="hs-hl">24/7.</span></h1>
+        <p class="hs-sub">Your business responds instantly to every lead — day or night. Smart AI automation ensures no customer is ever missed, delayed, or lost again.</p>
+        <a href="contact.html" class="hs-cta">Book a Free Call &nbsp;&rarr;</a>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="hs-arrow" id="hsNext" aria-label="Next slide">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+
+  <div class="hs-bottom">
+    <div class="hs-counter">
+      <span class="hs-cur-num" id="hsCur">01</span>
+      <span class="hs-divider"></span>
+      <span class="hs-tot-num">04</span>
+    </div>
+    <div class="hs-prog-wrap">
+      <div class="hs-prog-fill" id="hsProgress"></div>
+    </div>
+    <div class="hs-dots" id="hsDots"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div style="overflow:hidden;">
+    <div class="marquee-track">
+      <span class="marquee-item">Manoj Associates</span>
+      <span class="marquee-item">HealthFirst Clinic</span>
+      <span class="marquee-item">PropNest Realty</span>
+      <span class="marquee-item">NexusLaw Firm</span>
+      <span class="marquee-item">ShopSphere eComm</span>
+      <span class="marquee-item">EduVault Academy</span>
+      <span class="marquee-item">FoodZone Delivery</span>
+      <span class="marquee-item">AutoEdge Motors</span>
+      <span class="marquee-item">Manoj Associates</span>
+      <span class="marquee-item">HealthFirst Clinic</span>
+      <span class="marquee-item">PropNest Realty</span>
+      <span class="marquee-item">NexusLaw Firm</span>
+      <span class="marquee-item">ShopSphere eComm</span>
+      <span class="marquee-item">EduVault Academy</span>
+      <span class="marquee-item">FoodZone Delivery</span>
+      <span class="marquee-item">AutoEdge Motors</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================
+     SERVICES
+     ================================================ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="services-split">
+      <div class="services-left">
+        <p class="tag reveal">What We Offer</p>
+        <h2 class="section-title reveal d1" style="margin-bottom:16px;">What We Offer<br />Our Clients.</h2>
+        <p class="section-sub reveal d2">Discover tailored solutions, dedicated support, and innovative strategies built to drive your business growth and success.</p>
+        <!-- Button to open video modal -->
+        <button id="openVideoModalBtn" class="btn btn-orange reveal d3" style="margin-top:28px; display:inline-flex; align-items:center; gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Watch Demo Video
+        </button>
+      </div>
+      <div class="services-right">
+        <div class="svc-item reveal"><div><div class="svc-num">01</div><h3 class="svc-title">Website &amp; Landing Page Development</h3><p class="svc-desc">High-converting, blazing-fast, mobile-first websites built to capture leads and close sales from the very first visit.</p><a href="service-web-development.html" class="view-link">View Details &#8599;</a></div><div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div></div>
+        <div class="svc-item reveal d1"><div><div class="svc-num">02</div><h3 class="svc-title">Lead Generation System</h3><p class="svc-desc">Full-funnel Facebook &amp; Google Ads with intelligent lead capture. Your ideal customers flow directly into your pipeline.</p><a href="service-lead-generation.html" class="view-link">View Details &#8599;</a></div><div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div></div>
+        <div class="svc-item reveal d2"><div><div class="svc-num">03</div><h3 class="svc-title">Conversion Rate Optimization</h3><p class="svc-desc">Data-driven A/B testing and funnel improvements that turn existing traffic into revenue — without spending more on ads.</p><a href="service-cro.html" class="view-link">View Details &#8599;</a></div><div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div></div>
+        <div class="svc-item reveal"><div><div class="svc-num">04</div><h3 class="svc-title">WhatsApp &amp; AI Automation</h3><p class="svc-desc">Auto-replies, follow-up sequences, and booking automation. Your business responds instantly 24/7 — even while you sleep.</p><a href="service-ai-automation.html" class="view-link">View Details &#8599;</a></div><div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div></div>
+        <div class="svc-item reveal d1"><div><div class="svc-num">05</div><h3 class="svc-title">Branding &amp; UI/UX Design</h3><p class="svc-desc">Premium visual identity that makes your business look world-class. Trust is built before you even speak a word.</p><a href="service-branding-ui.html" class="view-link">View Details &#8599;</a></div><div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></div></div>
+        <div class="svc-item reveal d2"><div><div class="svc-num">06</div><h3 class="svc-title">Monthly Growth Partnership</h3><p class="svc-desc">Ongoing optimization, ad scaling, and performance reporting. An active co-growth partner — every single month.</p><a href="service-growth-partnership.html" class="view-link">View Details &#8599;</a></div><div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     PROCESS
+     ================================================ -->
+<section class="section" id="process" style="background:var(--bg-2);">
+  <div class="container">
+    <div class="process-layout">
+      <div class="process-sticky">
+        <p class="tag reveal">How It Works</p>
+        <h2 class="section-title reveal d1" style="margin-bottom:14px;">From Zero to<br />Growth Machine.</h2>
+        <p class="section-sub reveal d2">Four steps that transform your business into a customer-generating engine — fast and measurably.</p>
+        <a href="contact.html" class="btn btn-orange reveal d3" style="margin-top:26px;">Start Today &rarr;</a>
+      </div>
+      <div class="psteps">
+        <div class="pstep reveal"><div class="pstep-num">01</div><div><h3 class="pstep-title">Analyze Your Business</h3><p class="pstep-desc">Deep-dive into your market, competitors, and digital presence. Find gaps, opportunities, and the highest-leverage growth points specific to your industry.</p></div></div>
+        <div class="pstep reveal d1"><div class="pstep-num">02</div><div><h3 class="pstep-title">Build the Growth System</h3><p class="pstep-desc">Custom website, funnels, and automations — all working together as one machine calibrated to attract, capture, and convert your ideal customers.</p></div></div>
+        <div class="pstep reveal d2"><div class="pstep-num">03</div><div><h3 class="pstep-title">Generate Qualified Leads</h3><p class="pstep-desc">Targeted campaigns flood your pipeline with prospects already primed to engage with and buy from your business.</p></div></div>
+        <div class="pstep reveal d3"><div class="pstep-num">04</div><div><h3 class="pstep-title">Optimize &amp; Scale</h3><p class="pstep-desc">Real-time data, continuous refinement, aggressive scaling of what works. Compounding, month-over-month revenue growth.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     RESULTS
+     ================================================ -->
+<section class="section results-section" id="results">
+  <div class="container">
+    <div class="results-grid">
+      <div>
+        <p class="tag tag-dark reveal">Proven Results</p>
+        <h2 class="section-title reveal d1" style="color:var(--text-dark);margin-bottom:12px;">Numbers That<br />Don't Lie.</h2>
+        <p class="section-sub reveal d2">Every system we build targets measurable, compounding business growth — not just vanity metrics.</p>
+        <ul class="results-bullets reveal d3">
+          <li>Average 3x lead growth in the first 60 days</li>
+          <li>2x conversion rate improvement after CRO</li>
+          <li>Response times drop from hours &rarr; under 2 minutes</li>
+          <li>WhatsApp follow-up sequences increase show-up rates 40%</li>
+          <li>Consistent MoM revenue growth for retainer clients</li>
+        </ul>
+        <a href="contact.html" class="btn btn-orange reveal d4" style="margin-top:26px;">Get Your Free Plan &rarr;</a>
+      </div>
+      <div class="metric-mosaic reveal d1">
+        <div class="mblock full"><div class="mblock-big"><span class="acc">3</span>x</div><div class="mblock-label">More Leads Generated</div><div class="mblock-note">Average increase in qualified leads within 60 days of launch</div></div>
+        <div class="mblock"><div class="mblock-big"><span class="acc">2</span>x</div><div class="mblock-label">Conversion Lift</div><div class="mblock-note">After CRO implementation</div></div>
+        <div class="mblock"><div class="mblock-big">&lt;<span class="acc">2</span>m</div><div class="mblock-label">Response Time</div><div class="mblock-note">With WhatsApp &amp; AI active</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     OUR WORK — Projects
+     ================================================ -->
+<section class="section projects-section" id="projects" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="projects-head">
+      <div>
+        <p class="tag tag-dark reveal">Our Work</p>
+        <h2 class="section-title reveal d1" style="color:var(--text-dark);">Recent Projects We<br />Successfully Delivered.</h2>
+      </div>
+      <div class="proj-nav reveal d2">
+        <button class="proj-arrow" id="projPrev" aria-label="Previous">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button class="proj-arrow" id="projNext" aria-label="Next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="proj-slider-wrap">
+      <div class="proj-track" id="projTrack">
+
+        <!-- Manoj Associates — Real Client -->
+        <div class="proj-card" style="border:2px solid rgba(224,92,35,0.3);">
+          <div class="proj-badge" style="background:linear-gradient(135deg,rgba(224,92,35,0.12),rgba(224,92,35,0.05));color:var(--orange);">
+            Manoj Associates &mdash; Infrastructure Solutions
+            <span style="margin-left:auto;background:var(--orange);color:#fff;font-size:9px;padding:2px 8px;border-radius:10px;font-weight:700;">&#10003; </span>
+          </div>
+          <div class="proj-preview" style="background:linear-gradient(135deg,#1a1008,#2d1a02);">
+            <div class="proj-preview-bar">
+              <span class="pbar-dot" style="background:#ef4444;"></span>
+              <span class="pbar-dot" style="background:#f59e0b;"></span>
+              <span class="pbar-dot" style="background:#22c55e;"></span>
+               <span class="pbar-url"> <a href="https://www.manojassociates.com/">manojassociates.com </a></span>
+            </div>
+            <div class="proj-preview-body">
+              <div class="ppb-hero" style="background:linear-gradient(135deg,#2d1a02,#1a1008);padding:22px 18px;">
+                <div style="font-size:9px;color:#d97706;margin-bottom:6px;letter-spacing:1px;">INFRASTRUCTURE &amp; ENGINEERING</div> 
+                <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px;">Engineering<br/>Excellence.</div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.7);line-height:1.4;margin-bottom:10px;">Delivering integrated infrastructure solutions across India, from high-speed metros to vital highways.</div>
+                <div style="display:inline-block;background:#e05c23;color:#fff;font-size:8px;font-weight:700;padding:5px 12px;border-radius:20px;">View 50+ Projects</div>
+              </div>
+              <div style="padding:10px 18px;display:flex;align-items:center;gap:8px;background:rgba(217,119,6,0.06);border-top:1px solid rgba(217,119,6,0.15);">
+                <span style="font-size:9px;color:#d97706;font-weight:700;">&#127942; Launch Day Win:</span>
+                <span style="font-size:9px;color:rgba(255,255,255,0.7);">Got a Tata project on Day 1</span>
+              </div>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-tags">
+              <span class="proj-tag-pill">Website Design</span>
+              <span class="proj-tag-pill">Branding</span>
+            </div>
+            <div class="proj-result" style="color:var(--orange);">&#127942; Tata Project &mdash; Day 1</div>
+          </div>
+        </div>
+
+        <!-- Vanguard Capital (Dummy Project) -->
+        <div class="proj-card">
+          <div class="proj-badge" style="background:linear-gradient(135deg,rgba(56,189,248,0.1),transparent);color:#38bdf8;border-color:rgba(56,189,248,0.2);">
+            Vanguard Capital &mdash; Wealth Management
+          </div>
+          <div class="proj-preview" style="background:linear-gradient(135deg,#0a192f,#112240);">
+            <div class="proj-preview-bar">
+              <span class="pbar-dot" style="background:#ef4444;"></span>
+              <span class="pbar-dot" style="background:#f59e0b;"></span>
+              <span class="pbar-dot" style="background:#22c55e;"></span>
+              <span class="pbar-url"><a href="#">vanguardcap.com</a></span>
+            </div>
+            <div class="proj-preview-body">
+              <div class="ppb-hero" style="background:linear-gradient(135deg,#112240,#0a192f);padding:22px 18px;">
+                <div style="font-size:9px;color:#38bdf8;margin-bottom:6px;letter-spacing:1px;">FINANCE</div> 
+                <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:10px;">Secure Your<br/>Financial Future.</div>
+                <div style="display:inline-block;background:#38bdf8;color:#000;font-size:8px;font-weight:700;padding:5px 12px;border-radius:20px;">Book Advisor</div>
+              </div>
+              <div style="padding:10px 18px;display:flex;align-items:center;gap:8px;background:rgba(56,189,248,0.05);border-top:1px solid rgba(56,189,248,0.1);">
+                <span style="font-size:9px;color:#38bdf8;font-weight:700;">&#128200; Growth:</span>
+                <span style="font-size:9px;color:rgba(255,255,255,0.7);">3x more qualified leads</span>
+              </div>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-tags">
+              <span class="proj-tag-pill">UI/UX Design</span>
+              <span class="proj-tag-pill">Lead Funnel</span>
+            </div>
+            <div class="proj-result" style="color:#38bdf8;">&#128200; 280% Lead Value Increase</div>
+          </div>
+        </div>
+
+        <!-- Luxe Interio (Dummy Project) -->
+        <div class="proj-card">
+          <div class="proj-badge" style="background:linear-gradient(135deg,rgba(251,191,36,0.1),transparent);color:#fbbf24;border-color:rgba(251,191,36,0.2);">
+            Luxe Interio &mdash; Premium Interiors
+          </div>
+          <div class="proj-preview" style="background:linear-gradient(135deg,#27272a,#18181b);">
+            <div class="proj-preview-bar">
+              <span class="pbar-dot" style="background:#ef4444;"></span>
+              <span class="pbar-dot" style="background:#f59e0b;"></span>
+              <span class="pbar-dot" style="background:#22c55e;"></span>
+              <span class="pbar-url"><a href="#">luxeinterio.com</a></span>
+            </div>
+            <div class="proj-preview-body">
+              <div class="ppb-hero" style="background:linear-gradient(135deg,#18181b,#27272a);padding:22px 18px;">
+                <div style="font-size:9px;color:#fbbf24;margin-bottom:6px;letter-spacing:1px;">ARCHITECTURE</div> 
+                <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:10px;">Luxury Spaces,<br/>Redefined.</div>
+                <div style="display:inline-block;background:#fbbf24;color:#000;font-size:8px;font-weight:700;padding:5px 12px;border-radius:20px;">View Portfolio</div>
+              </div>
+              <div style="padding:10px 18px;display:flex;align-items:center;gap:8px;background:rgba(251,191,36,0.05);border-top:1px solid rgba(251,191,36,0.1);">
+                <span style="font-size:9px;color:#fbbf24;font-weight:700;">&#11088; Win:</span>
+                <span style="font-size:9px;color:rgba(255,255,255,0.7);">Bounce rate dropped by 45%</span>
+              </div>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-tags">
+              <span class="proj-tag-pill">Branding</span>
+              <span class="proj-tag-pill">Web Dev</span>
+            </div>
+            <div class="proj-result" style="color:#fbbf24;">&#11088; 45% Drop in Bounce Rate</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="proj-footer reveal">
+      <div class="proj-dots" id="projDots"></div>
+      <a href="contact.html" class="view-link view-link-dark" style="font-size:12px;letter-spacing:2px;">WORK WITH US &#8599;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     CLIENT WINS
+     ================================================ -->
+<section class="section" id="testimonials" style="background:var(--bg);">
+  <div class="container">
+    <p class="tag reveal">Client Wins</p>
+    <h2 class="section-title reveal d1">Real People.<br />Real Results.</h2>
+
+    <div class="t-grid reveal d2">
+
+      <!-- Manoj Associates — Real Testimonial -->
+      <div class="tcard" style="border:1.5px solid rgba(224,92,35,0.35);background:rgba(224,92,35,0.04);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div class="tcard-stars" style="color:#f59e0b;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <span style="font-size:9px;font-weight:700;background:var(--orange);color:#fff;padding:2px 10px;border-radius:20px;letter-spacing:0.5px;">&#10003; Real Client</span>
+        </div>
+        <p class="tcard-quote">"On the very day our website went live, we received an inquiry and secured a project from Tata. QuantSync didn't just build us a website &mdash; they delivered our first major client on Day 1. We couldn't have asked for a better result."</p>
+        <div class="tcard-line">
+          <div class="tcard-ava" style="background:linear-gradient(135deg,#d97706,#92400e);">MA</div>
+          <div>
+            <div class="tcard-name">Manoj Associates</div>
+            <div class="tcard-role">Infrastructure Solutions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vanguard Capital -->
+      <div class="tcard">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div class="tcard-stars" style="color:#f59e0b;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        </div>
+        <p class="tcard-quote">"Before QuantSync, our lead system was entirely manual and inconsistent. They completely revamped our digital pipeline. Now, our calendar is consistently full of high-net-worth individuals passively generated by our site."</p>
+        <div class="tcard-line">
+          <div class="tcard-ava" style="background:linear-gradient(135deg,#0284c7,#0369a1);">VC</div>
+          <div>
+            <div class="tcard-name">Vanguard Capital</div>
+            <div class="tcard-role">Wealth Management</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luxe Interio -->
+      <div class="tcard">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div class="tcard-stars" style="color:#f59e0b;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        </div>
+        <p class="tcard-quote">"Our luxury portfolio required an online presence that screamed 'premium'. The design and branding delivered by the team were beyond our expectations, and our bounce rate practically halved."</p>
+        <div class="tcard-line">
+          <div class="tcard-ava" style="background:linear-gradient(135deg,#d97706,#b45309);">LI</div>
+          <div>
+            <div class="tcard-name">Luxe Interio</div>
+            <div class="tcard-role">Premium Interiors</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================
+     CTA
+     ================================================ -->
+<section class="section" id="cta" style="background:var(--bg-2);">
+  <div class="container">
+    <div class="cta-section-inner reveal">
+      <div class="cta-visual"><div class="cta-visual-num">QS</div></div>
+      <div class="cta-text">
+        <p class="tag">Ready to Scale?</p>
+        <h2 class="section-title" style="margin-bottom:12px;">Let's Build Your<br /><span class="hl">Growth System.</span></h2>
+        <p class="cta-sub">Book a free 30-minute strategy call. We'll show you exactly what's holding your business back — and how to fix it.</p>
+        <div class="cta-btns">
+          <a href="contact.html" class="btn btn-orange magnetic">Book Free Call &rarr;</a>
+          <a href="about.html" class="btn btn-outline-light">Learn About Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">Q</div><span class="logo-name">QuantSync</span></a>
+        <p>Growth systems that generate customers, scale businesses, and create lasting digital advantages. Built for ambitious companies.</p>
+        <div class="footer-social">
+          <a class="fsoc" href="https://www.linkedin.com/company/quantsync/?viewAsMember=true" target="_blank">in</a>
+          <a class="fsoc" href="//" title="Twitter">&#120143;</a>
+          <a class="fsoc" href="//" title="Instagram">&#9672;</a>
+          <a class="fsoc" href="https://wa.me/917238968662" target="_blank" title="WhatsApp">&#9676;</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-head">Services</p>
+        <ul class="footer-links">
+          <li><a href="#services">Website Development</a></li>
+          <li><a href="#services">Lead Generation</a></li>
+          <li><a href="#services">Conversion Optimization</a></li>
+          <li><a href="#services">AI Automation</a></li>
+          <li><a href="#services">Monthly Growth</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Company</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#process">Our Process</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Get Started</p>
+        <ul class="footer-links">
+          <li><a href="contact.html">Free Growth Plan</a></li>
+          <li><a href="contact.html">Book a Call</a></li>
+          <li><a href="https://wa.me/917238968662" target="_blank">WhatsApp Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 QuantSync. All rights reserved.</span>
+      <span>Built to help businesses grow.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================
+     VIDEO MODAL POPUP
+     ============================================ -->
+<div id="videoModal" class="video-modal-overlay">
+  <div class="video-modal-content">
+    <button class="video-modal-close" id="videoModalClose">✕</button>
+    <video id="popupVideo" controls style="width:100%; border-radius:12px; display:block;" poster="Screenshot 2026-04-24 114331.png">
+      <source src="video_ad.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+<script>
+  // Video Modal Logic
+  const videoModal = document.getElementById('videoModal');
+  const openVideoModalBtn = document.getElementById('openVideoModalBtn');
+  const videoModalClose = document.getElementById('videoModalClose');
+  const popupVideo = document.getElementById('popupVideo');
+
+  if(openVideoModalBtn && videoModal) {
+    openVideoModalBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      videoModal.classList.add('active');
+      popupVideo.play();
+    });
+  }
+
+  function closeVideoModal() {
+    videoModal.classList.remove('active');
+    popupVideo.pause();
+    popupVideo.currentTime = 0;
+  }
+
+  if(videoModalClose) videoModalClose.addEventListener('click', closeVideoModal);
+  if(videoModal) {
+    videoModal.addEventListener('click', (e) => {
+      if(e.target === videoModal) closeVideoModal();
+    });
+  }
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+

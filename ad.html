@@ -1,0 +1,693 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>QuantSync — Cinematic Ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* CSS unchanged */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#060c14; --bg2:#0d1520; --bg3:#111d2b;
+  --blue:#00d4ff; --blue2:#0099cc; --purple:#7c3aed; --purple2:#a855f7;
+  --orange:#e05c23; --ob:#f07332;
+  --text:#f0ece6; --muted:#7a95b0; --dim:#2a3f55;
+  --neon-blue: 0 0 20px rgba(0,212,255,.6), 0 0 60px rgba(0,212,255,.3);
+  --neon-purple: 0 0 20px rgba(124,58,237,.7), 0 0 60px rgba(124,58,237,.3);
+  --neon-orange: 0 0 20px rgba(224,92,35,.7), 0 0 60px rgba(224,92,35,.3);
+}
+html,body{width:100%;height:100%;background:#000;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;}
+#wrap{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;}
+#stage{
+  position:relative;
+  width:min(100vmin,760px);height:min(56.25vmin,427px); /* 16:9 */
+  background:var(--bg);overflow:hidden;border-radius:4px;
+}
+@media(min-aspect-ratio:16/9){
+  #stage{width:min(100vh*(16/9),960px);height:min(100vh,540px);}
+}
+#stage::before,#stage::after{
+  content:'';position:absolute;left:0;right:0;height:8%;background:#000;z-index:40;pointer-events:none;
+}
+#stage::before{top:0;} #stage::after{bottom:0;}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease;}
+.scene.on{opacity:1;pointer-events:all;}
+.grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);
+  background-size:40px 40px;animation:gridshift 8s linear infinite;}
+@keyframes gridshift{from{background-position:0 0}to{background-position:40px 40px}}
+
+@keyframes fadeUp  {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn  {from{opacity:0}to{opacity:1}}
+@keyframes popIn   {from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes slideUp {from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideR  {from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes glow    {0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(500%)}}
+@keyframes flicker  {0%,100%{opacity:1}10%,90%{opacity:.8}50%{opacity:.95}60%{opacity:.7}}
+@keyframes neonPulse{0%,100%{text-shadow:var(--neon-blue)}50%{text-shadow:0 0 40px rgba(0,212,255,1),0 0 80px rgba(0,212,255,.5)}}
+@keyframes rise    {from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes float   {0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes countUp  {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@keyframes glitch1{0%{clip-path:inset(40% 0 61% 0);transform:translate(-4px,0)}20%{clip-path:inset(92% 0 1% 0);transform:translate(4px,0)}40%{clip-path:inset(43% 0 1% 0);transform:translate(-3px,0)}60%{clip-path:inset(25% 0 58% 0);transform:translate(2px,0)}80%{clip-path:inset(54% 0 7% 0);transform:translate(-1px,0)}100%{clip-path:inset(58% 0 43% 0);transform:translate(0)}}
+@keyframes glitch2{0%{clip-path:inset(24% 0 29% 0);transform:translate(4px,0)}20%{clip-path:inset(54% 0 7% 0);transform:translate(-4px,0)}40%{clip-path:inset(43% 0 1% 0);transform:translate(3px,0)}60%{clip-path:inset(25% 0 58% 0);transform:translate(-2px,0)}80%{clip-path:inset(54% 0 7% 0);transform:translate(1px,0)}100%{clip-path:inset(12% 0 39% 0);transform:translate(0)}}
+
+.anim{opacity:0;}
+#pb{position:absolute;bottom:8%;left:0;right:0;height:2px;background:rgba(0,212,255,.1);z-index:50;}
+#pf{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0;transition:width .05s linear;}
+
+.ctrl{
+  position:absolute;bottom:4px;z-index:55;
+  background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);
+  color:#5a7a9a;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:1px;padding:4px 10px;border-radius:20px;cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.ctrl:hover{color:#f0ece6;}
+#replay{right:10px;opacity:0;pointer-events:none;}
+#replay.show{opacity:1;pointer-events:all;}
+#ttoggle{left:10px;}
+
+/* Scene 1 */
+#s1{background:linear-gradient(160deg,#060c14 0%,#0a0510 100%);}
+.s1-scanline{position:absolute;top:0;left:0;right:0;height:2px;background:rgba(0,212,255,.08);animation:scanline 4s linear infinite;}
+.s1-vignette{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 40%,rgba(0,0,0,.7) 100%);pointer-events:none;}
+.s1-person{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);display:flex;flex-direction:column;align-items:center;gap:6px;}
+.s1-silhouette{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,#1a2535,#0d1520);
+  border:2px solid rgba(0,212,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+  animation:float 3s ease-in-out infinite;
+}
+.s1-phone{font-size:24px;animation:flicker 2.5s ease-in-out infinite;}
+.s1-shop-empty{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:80%;max-width:340px;
+  background:rgba(10,15,25,.8);border:1px solid rgba(0,212,255,.08);border-radius:10px;padding:10px 14px;
+  display:flex;align-items:center;gap:12px;}
+.s1-empty-icon{font-size:20px;opacity:.5;}
+.s1-empty-txt{font-size:11px;color:var(--muted);line-height:1.4;}
+.s1-headline{position:absolute;width:100%;text-align:center;padding:0 16px;}
+.s1-hl-hindi{font-family:'Syne',sans-serif;font-size:clamp(14px,3.5vmin,22px);font-weight:800;color:var(--text);line-height:1.2;text-shadow:0 1px 12px rgba(0,0,0,.8);}
+.s1-hl-hindi em{color:var(--blue);font-style:normal;}
+
+/* Scene 2 */
+#s2{background:linear-gradient(160deg,#06080e 0%,#0a0c10 100%);}
+.s2-browser{background:#0d1520;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:0;overflow:hidden;width:88%;max-width:380px;}
+.s2-browserbar{background:#111d2b;padding:7px 12px;display:flex;align-items:center;gap:7px;}
+.s2-dot{width:7px;height:7px;border-radius:50%;}
+.s2-url{flex:1;background:rgba(255,255,255,.05);border-radius:4px;padding:3px 8px;font-size:9px;color:var(--muted);}
+.s2-body{padding:12px;display:flex;flex-direction:column;gap:6px;}
+.s2-loadbar{height:3px;background:rgba(255,255,255,.04);border-radius:3px;overflow:hidden;margin-bottom:4px;}
+.s2-loadfill{height:100%;width:35%;background:linear-gradient(90deg,#ef4444,#f59e0b);border-radius:3px;}
+.s2-block{height:8px;background:rgba(255,255,255,.06);border-radius:4px;}
+.s2-block.short{width:60%;}
+.s2-block.tall{height:40px;background:rgba(255,255,255,.04);}
+.s2-err{display:flex;align-items:center;gap:6px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:6px;padding:6px 10px;}
+.s2-err-i{font-size:12px;}
+.s2-err-t{font-size:10px;color:#ef4444;font-weight:600;}
+.s2-label{font-family:'Syne',sans-serif;font-size:clamp(12px,3vmin,20px);font-weight:800;text-align:center;margin-top:10px;line-height:1.3;}
+.s2-label em{color:#ef4444;font-style:normal;}
+
+/* Scene 3 */
+#s3{background:linear-gradient(135deg,#060c14 0%,#0d1020 100%);}
+.s3-glitch-wrap{position:absolute;inset:0;pointer-events:none;z-index:30;display:none;}
+.s3-glitch-wrap.active{display:block;}
+.s3-g1{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,.07),transparent);animation:glitch1 .6s steps(1) forwards;}
+.s3-g2{position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,.07),transparent);animation:glitch2 .6s steps(1) forwards;}
+.s3-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:88%;max-width:380px;}
+.s3-card{background:var(--bg2);border:1px solid rgba(0,212,255,.12);border-radius:10px;padding:12px 14px;position:relative;overflow:hidden;}
+.s3-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,.04),transparent 60%);pointer-events:none;}
+.s3-card-ico{font-size:20px;margin-bottom:6px;}
+.s3-card-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:3px;}
+.s3-card-desc{font-size:10px;color:var(--muted);line-height:1.5;}
+.s3-headline{font-family:'Syne',sans-serif;font-size:clamp(11px,2.8vmin,18px);font-weight:800;color:var(--text);text-align:center;margin-bottom:10px;line-height:1.25;}
+.s3-headline em{color:var(--blue);font-style:normal;}
+
+/* Scene 4 */
+#s4{background:var(--bg);}
+.s4-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;width:88%;max-width:400px;height:68%;}
+.s4-cell{border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+.s4-cell.blue{background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(0,212,255,.03));border:1px solid rgba(0,212,255,.2);}
+.s4-cell.purple{background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(124,58,237,.03));border:1px solid rgba(124,58,237,.2);}
+.s4-cell.orange{background:linear-gradient(135deg,rgba(224,92,35,.08),rgba(224,92,35,.03));border:1px solid rgba(224,92,35,.2);}
+.s4-cell.green{background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(34,197,94,.03));border:1px solid rgba(34,197,94,.2);}
+.s4-cell-title{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.s4-cell.blue .s4-cell-title{color:var(--blue);}
+.s4-cell.purple .s4-cell-title{color:var(--purple2);}
+.s4-cell.orange .s4-cell-title{color:var(--ob);}
+.s4-cell.green .s4-cell-title{color:#22c55e;}
+.s4-cell-val{font-family:'Syne',sans-serif;font-size:clamp(18px,4vmin,28px);font-weight:800;letter-spacing:-1px;color:var(--text);line-height:1;}
+.s4-cell-val em{font-style:normal;}
+.s4-cell.blue .s4-cell-val em{color:var(--blue);}
+.s4-cell.purple .s4-cell-val em{color:var(--purple2);}
+.s4-cell.orange .s4-cell-val em{color:var(--ob);}
+.s4-cell.green .s4-cell-val em{color:#22c55e;}
+.s4-mini{font-size:9px;color:var(--muted);}
+.s4-chat{display:flex;flex-direction:column;gap:3px;}
+.s4-bubble{font-size:9px;padding:4px 8px;border-radius:8px;max-width:85%;}
+.s4-bubble.user{background:rgba(124,58,237,.2);color:var(--purple2);align-self:flex-end;}
+.s4-bubble.bot{background:rgba(0,212,255,.12);color:var(--blue);align-self:flex-start;}
+.s4-bars{display:flex;align-items:flex-end;gap:4px;height:38px;}
+.s4-bar{border-radius:3px 3px 0 0;width:100%;transform-origin:bottom;animation:rise .8s ease-out both;}
+.s4-bar:nth-child(1){background:rgba(34,197,94,.3);height:40%;}
+.s4-bar:nth-child(2){background:rgba(34,197,94,.5);height:55%;animation-delay:.1s;}
+.s4-bar:nth-child(3){background:rgba(34,197,94,.7);height:70%;animation-delay:.2s;}
+.s4-bar:nth-child(4){background:rgba(34,197,94,.9);height:85%;animation-delay:.3s;}
+.s4-bar:nth-child(5){background:#22c55e;height:100%;animation-delay:.4s;}
+
+/* Scene 5 */
+#s5{background:linear-gradient(160deg,#060c14 0%,#0a0e1c 100%);}
+.s5-headline{font-family:'Syne',sans-serif;font-size:clamp(13px,3.5vmin,22px);font-weight:800;text-align:center;line-height:1.25;margin-bottom:16px;}
+.s5-headline em{display:block;font-style:normal;}
+.s5-headline .hl-b{color:var(--blue);}
+.s5-headline .hl-p{color:var(--purple2);}
+.s5-headline .hl-g{color:#22c55e;}
+.s5-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:88%;max-width:400px;margin-bottom:12px;}
+.s5-stat{background:var(--bg2);border-radius:10px;padding:12px 8px;text-align:center;border:1px solid rgba(0,212,255,.1);}
+.s5-num{font-family:'Syne',sans-serif;font-size:clamp(20px,5vmin,32px);font-weight:800;letter-spacing:-1.5px;color:var(--text);line-height:1;}
+.s5-num.blue em{color:var(--blue);font-style:normal;}
+.s5-num.purple em{color:var(--purple2);font-style:normal;}
+.s5-num.green em{color:#22c55e;font-style:normal;}
+.s5-lbl{font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:.5px;}
+.s5-notifs{display:flex;flex-direction:column;gap:5px;width:88%;max-width:400px;}
+.s5-notif{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid rgba(0,212,255,.1);border-radius:8px;padding:7px 11px;}
+.s5-notif-ico{font-size:14px;flex-shrink:0;}
+.s5-notif-txt{font-size:10px;color:var(--muted);flex:1;}
+.s5-notif-time{font-size:9px;color:var(--dim);}
+.s5-notif.new{border-color:rgba(34,197,94,.3);}
+.s5-notif.new .s5-notif-txt{color:var(--text);}
+
+/* Scene 6 */
+#s6{background:radial-gradient(ellipse at 50% 50%,#070c1a 0%,#030509 100%);}
+.s6-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid rgba(0,212,255,.09);}
+.s6-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:60%;height:60%;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,.09),rgba(124,58,237,.06),transparent 70%);
+  animation:glow 2s ease-in-out infinite;pointer-events:none;}
+.s6-inner{position:relative;z-index:2;text-align:center;padding:0 20px;}
+.s6-tag{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;animation:neonPulse 2s ease-in-out infinite;}
+.s6-logo-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;}
+.s6-q{
+  width:clamp(44px,9vmin,60px);height:clamp(44px,9vmin,60px);border-radius:12px;
+  background:linear-gradient(135deg,var(--blue2),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:clamp(26px,6vmin,38px);font-weight:800;color:#fff;
+  box-shadow:var(--neon-blue);
+  animation:glow 1.5s ease-in-out infinite;
+}
+.s6-brand{font-family:'Syne',sans-serif;font-size:clamp(20px,5vmin,34px);font-weight:800;letter-spacing:-1px;color:var(--text);text-shadow:var(--neon-blue);}
+.s6-tagline{font-size:clamp(9px,2vmin,13px);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.s6-cta-text{font-family:'Syne',sans-serif;font-size:clamp(12px,3vmin,19px);font-weight:800;color:var(--text);margin-bottom:14px;}
+.s6-cta-text em{color:var(--blue);font-style:normal;}
+.s6-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--blue2),var(--blue));color:#000;
+  font-family:'Syne',sans-serif;font-size:clamp(11px,2.5vmin,15px);font-weight:800;
+  padding:clamp(10px,2vmin,14px) clamp(24px,5vmin,36px);border-radius:50px;
+  box-shadow:var(--neon-blue);letter-spacing:.5px;
+  animation:glow 2s ease-in-out infinite;
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+
+  <!-- progress bar -->
+  <div id="pb"><div id="pf"></div></div>
+
+  <!-- controls -->
+  <button class="ctrl" id="ttoggle">🎵 Music ON</button>
+  <button class="ctrl" id="replay">↻ Replay</button>
+
+  <!-- CLICK TO START OVERLAY -->
+  <div id="startScreen" style="
+    position:absolute;inset:0;z-index:100;
+    background:rgba(6,12,20,.96);
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;
+    cursor:pointer;
+  ">
+    <div style="width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,#0099cc,#00d4ff);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#000;box-shadow:0 0 40px rgba(0,212,255,.5);">Q</div>
+    <div style="font-family:'Syne',sans-serif;font-size:clamp(14px,3vmin,20px);font-weight:800;color:#f0ece6;letter-spacing:-0.5px;">QuantSync</div>
+    <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#3a6a8a;">Advertisement</div>
+    <div style="
+      margin-top:8px;
+      display:flex;align-items:center;gap:10px;
+      background:linear-gradient(135deg,#0099cc,#00d4ff);
+      color:#000;font-family:'Syne',sans-serif;
+      font-size:clamp(11px,2.5vmin,14px);font-weight:800;
+      padding:12px 32px;border-radius:50px;
+      box-shadow:0 0 30px rgba(0,212,255,.4);
+      letter-spacing:.5px;
+    ">  ▶ Click to Play</div>
+    <div style="font-size:9px;color:#2a4a60;margin-top:4px;">🎵 With cinematic music</div>
+  </div>
+
+  <!-- SCENE 1 -->
+  <div class="scene" id="s1">
+    <div class="grid"></div>
+    <div class="s1-scanline"></div>
+    <div class="s1-vignette"></div>
+    <!-- Person -->
+    <div class="s1-person anim" id="s1person" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:0;margin-top:-8%;">
+      <div class="s1-silhouette">👤</div>
+      <div class="s1-phone anim" id="s1phone" style="margin-top:4px;">📱</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.5px;">0 customers today</div>
+    </div>
+    <!-- Empty store -->
+    <div class="s1-shop-empty anim" id="s1shop">
+      <div class="s1-empty-icon">🕸️</div>
+      <div class="s1-empty-txt">Shop open since 9 AM<br/><span style="color:#ef4444;font-weight:600;">No inquiries. No orders. No leads.</span></div>
+    </div>
+    <!-- Headline ENGLISH -->
+    <div class="s1-headline anim" id="s1hl" style="top:11%;">
+      <div class="s1-hl-hindi">Great Business...<br/><em>But No Customers?</em></div>
+    </div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="scene" id="s2" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10% 0;">
+    <div class="grid"></div>
+    <div class="s2-browser anim" id="s2b">
+      <div class="s2-browserbar">
+        <div class="s2-dot" style="background:#ef4444;"></div>
+        <div class="s2-dot" style="background:#f59e0b;"></div>
+        <div class="s2-dot" style="background:#22c55e;"></div>
+        <div class="s2-url">www.yourbusiness.com &nbsp; âš ï¸ Slow</div>
+      </div>
+      <div class="s2-body">
+        <div class="s2-loadbar"><div class="s2-loadfill anim" id="s2load" style="animation:none;width:0;transition:width 3s linear;"></div></div>
+        <div class="s2-block"></div>
+        <div class="s2-block short"></div>
+        <div class="s2-block tall anim" id="s2img" style="display:flex;align-items:center;justify-content:center;font-size:22px;color:rgba(255,255,255,.1);">🖼️</div>
+        <div class="s2-err anim" id="s2err">
+          <div class="s2-err-i">âŒ</div>
+          <div class="s2-err-t">No mobile optimization &nbsp;|&nbsp; 0 leads generated &nbsp;|&nbsp; 8s load time</div>
+        </div>
+      </div>
+    </div>
+    <div class="s2-label anim" id="s2lbl">
+      Weak online presence<br/><em>= Lost Customers Every Day</em>
+    </div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <div class="scene" id="s3" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10% 0;">
+    <div class="grid"></div>
+    <div class="s3-glitch-wrap" id="s3glitch"><div class="s3-g1"></div><div class="s3-g2"></div></div>
+    <div class="s3-headline anim" id="s3hl">
+      QuantSync builds <em>systems</em><br/>that generate customers
+    </div>
+    <div class="s3-cards">
+      <div class="s3-card anim" id="s3c1">
+        <div class="s3-card-ico">🌍</div>
+        <div class="s3-card-name">Clean Website</div>
+        <div class="s3-card-desc">Converts visitors into leads from visit #1</div>
+      </div>
+      <div class="s3-card anim" id="s3c2">
+        <div class="s3-card-ico">🎯</div>
+        <div class="s3-card-name">Lead Dashboard</div>
+        <div class="s3-card-desc">Real-time tracking of every inquiry</div>
+      </div>
+      <div class="s3-card anim" id="s3c3">
+        <div class="s3-card-ico">🤖</div>
+        <div class="s3-card-name">WhatsApp Bot</div>
+        <div class="s3-card-desc">Auto-replies 24/7 — never miss a lead</div>
+      </div>
+      <div class="s3-card anim" id="s3c4">
+        <div class="s3-card-ico">📈</div>
+        <div class="s3-card-name">Growth System</div>
+        <div class="s3-card-desc">Ads + automation + monthly optimization</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div class="scene" id="s4" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9% 0;gap:8px;">
+    <div class="grid"></div>
+    <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:2px;" class="anim" id="s4tag">LIVE SYSTEMS</div>
+    <div class="s4-grid">
+      <!-- Website -->
+      <div class="s4-cell blue anim" id="s4c1">
+        <div class="s4-cell-title">Website</div>
+        <div style="font-size:9px;color:var(--muted);margin:4px 0;">Conversion Rate</div>
+        <div class="s4-cell-val">12<em>%</em></div>
+        <div class="s4-mini">↑ 4.8x industry avg</div>
+      </div>
+      <!-- WhatsApp Bot -->
+      <div class="s4-cell purple anim" id="s4c2">
+        <div class="s4-cell-title">WhatsApp Bot</div>
+        <div class="s4-chat">
+          <div class="s4-bubble user">I need a consultation</div>
+          <div class="s4-bubble bot">Hey! I'm booking you in right now ✅</div>
+          <div class="s4-bubble bot anim" id="s4bubble">Slot confirmed for tomorrow 🎉</div>
+        </div>
+      </div>
+      <!-- Ads -->
+      <div class="s4-cell orange anim" id="s4c3">
+        <div class="s4-cell-title">Ads — Leads</div>
+        <div class="s4-cell-val">1,240<em>+</em></div>
+        <div class="s4-mini">This month · ₹42 cost/lead</div>
+      </div>
+      <!-- Analytics -->
+      <div class="s4-cell green anim" id="s4c4">
+        <div class="s4-cell-title">Analytics</div>
+        <div class="s4-bars">
+          <div class="s4-bar"></div>
+          <div class="s4-bar"></div>
+          <div class="s4-bar"></div>
+          <div class="s4-bar"></div>
+          <div class="s4-bar"></div>
+        </div>
+        <div class="s4-mini">Revenue ↑ 3x in 60 days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5 -->
+  <div class="scene" id="s5" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9% 0;gap:0;">
+    <div class="grid"></div>
+    <div class="s5-headline anim" id="s5hl">
+      <em class="hl-b">More Leads.</em>
+      <em class="hl-p">More Customers.</em>
+      <em class="hl-g">More Growth.</em>
+    </div>
+    <div class="s5-stats">
+      <div class="s5-stat anim" id="s5n1">
+        <div class="s5-num blue">3<em>x</em></div>
+        <div class="s5-lbl">Avg Lead Growth</div>
+      </div>
+      <div class="s5-stat anim" id="s5n2">
+        <div class="s5-num purple">100<em>+</em></div>
+        <div class="s5-lbl">Businesses Scaled</div>
+      </div>
+      <div class="s5-stat anim" id="s5n3">
+        <div class="s5-num green">₹5<em>Cr+</em></div>
+        <div class="s5-lbl">Ad Spend Managed</div>
+      </div>
+    </div>
+    <!-- Notification feed -->
+    <div class="s5-notifs">
+      <div class="s5-notif new anim" id="s5n4">
+        <div class="s5-notif-ico">🔔</div>
+        <div class="s5-notif-txt"><strong>New Lead</strong> — Rahul Kumar wants a consultation</div>
+        <div class="s5-notif-time">Just now</div>
+      </div>
+      <div class="s5-notif new anim" id="s5n5">
+        <div class="s5-notif-ico">💬</div>
+        <div class="s5-notif-txt"><strong>WhatsApp</strong> — 3 inquiries auto-handled</div>
+        <div class="s5-notif-time">2m ago</div>
+      </div>
+      <div class="s5-notif anim" id="s5n6">
+        <div class="s5-notif-ico">📊</div>
+        <div class="s5-notif-txt">Ad campaign ROAS is <strong style="color:#22c55e;">3.8x</strong> this week</div>
+        <div class="s5-notif-time">5m ago</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6 -->
+  <div class="scene" id="s6">
+    <div class="grid"></div>
+    <div class="s6-glow"></div>
+    <div class="s6-ring anim" id="s6r1" style="width:45%;height:45%;animation:none;border-color:rgba(0,212,255,.13);transform:translate(-50%,-50%) rotate(0deg);transition:transform 30s linear;"></div>
+    <div class="s6-ring anim" id="s6r2" style="width:68%;height:68%;animation:none;border-color:rgba(124,58,237,.09);border-style:dashed;"></div>
+    <div class="s6-ring anim" id="s6r3" style="width:90%;height:90%;animation:none;border-color:rgba(0,212,255,.05);"></div>
+    <div class="s6-inner">
+      <div class="s6-tag anim" id="s6tag">Ready to Scale?</div>
+      <div class="s6-logo-row anim" id="s6logo">
+        <div class="s6-q">Q</div>
+        <div class="s6-brand">QuantSync</div>
+      </div>
+      <div class="s6-tagline anim" id="s6tagline">Growth Systems · Not Just Services</div>
+      <div class="s6-cta-text anim" id="s6cta">Get Your <em>Free Growth Plan</em></div>
+      <div class="s6-btn anim" id="s6btn">
+        📞 Book Free Call →
+      </div>
+    </div>
+  </div>
+
+  <!-- Glitch full-screen flash overlay -->
+  <div id="glitch-flash" style="position:absolute;inset:0;z-index:35;pointer-events:none;opacity:0;mix-blend-mode:screen;"></div>
+
+</div><!-- #stage -->
+</div><!-- #wrap -->
+
+<script>
+'use strict';
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CINEMATIC MUSIC
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+let AC = null;
+let musicNodes = [], musicGain = null;
+let musicON = true;
+
+function getAC() {
+  if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  return AC;
+}
+
+function startMusic() {
+  if (!musicON || musicGain) return;
+  const c = getAC();
+
+  musicGain = c.createGain();
+  musicGain.gain.setValueAtTime(0, c.currentTime);
+  musicGain.gain.linearRampToValueAtTime(0.18, c.currentTime + 1);
+  musicGain.connect(c.destination);
+
+  const bpm = 125;
+  const beat = 60 / bpm;
+
+  // 1. Driving Synthwave Bassline
+  const bassNotes = [55.00, 55.00, 55.00, 55.00, 65.41, 65.41, 73.42, 65.41];
+  (function playBassLine(index) {
+    if (!musicGain) return;
+    const osc = c.createOscillator();
+    const filter = c.createBiquadFilter();
+    const g = c.createGain();
+    
+    osc.type = 'sawtooth';
+    osc.frequency.value = bassNotes[index % bassNotes.length];
+    
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(800, c.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(100, c.currentTime + beat/2);
+
+    g.gain.setValueAtTime(0.5, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + beat/2);
+    
+    osc.connect(filter); filter.connect(g); g.connect(musicGain);
+    
+    osc.start(); osc.stop(c.currentTime + beat/2);
+    const tid = setTimeout(() => playBassLine(index + 1), (beat/2) * 1000);
+    musicNodes.push({ stop: () => clearTimeout(tid) });
+  })(0);
+
+  // 2. Upbeat Tech Arpeggio
+  const arpNotes = [220.00, 261.63, 329.63, 440.00, 523.25, 440.00, 329.63, 261.63];
+  (function playArp(index) {
+    if (!musicGain) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    
+    osc.type = 'square';
+    osc.frequency.value = arpNotes[index % arpNotes.length];
+    
+    g.gain.setValueAtTime(0.04, c.currentTime);
+    g.gain.linearRampToValueAtTime(0.001, c.currentTime + beat/4);
+    
+    osc.connect(g); g.connect(musicGain);
+    
+    osc.start(); osc.stop(c.currentTime + beat/4);
+    const tid = setTimeout(() => playArp(index + 1), (beat/4) * 1000);
+    musicNodes.push({ stop: () => clearTimeout(tid) });
+  })(0);
+
+  // 3. Energetic Tech Kick
+  (function pulseTick() {
+    if (!musicGain) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(150, c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(40, c.currentTime + beat/4);
+    
+    g.gain.setValueAtTime(0.9, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + beat/2);
+    
+    o.connect(g); g.connect(musicGain);
+    o.start(); o.stop(c.currentTime + beat/2);
+    
+    const tid = setTimeout(pulseTick, beat * 1000);
+    musicNodes.push({ stop: () => clearTimeout(tid) });
+  })();
+
+  // 4. Snare Highpass Noise (Offbeats)
+  (function playSnare(isBeat) {
+    if (!musicGain) return;
+    if (isBeat) {
+       const buf = c.createBuffer(1, c.sampleRate * 0.1, c.sampleRate);
+       const d = buf.getChannelData(0);
+       for(let i=0; i<d.length; i++) d[i] = Math.random()*2-1;
+       const src = c.createBufferSource();
+       const nf = c.createBiquadFilter();
+       const ng = c.createGain();
+       
+       nf.type = 'highpass'; nf.frequency.value = 3000;
+       ng.gain.setValueAtTime(0.12, c.currentTime);
+       ng.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.1);
+       
+       src.buffer = buf;
+       src.connect(nf); nf.connect(ng); ng.connect(musicGain);
+       src.start(); src.stop(c.currentTime + 0.1);
+    }
+    const tid = setTimeout(() => playSnare(!isBeat), beat * 1000);
+    musicNodes.push({ stop: () => clearTimeout(tid) });
+  })(false);
+}
+
+function stopMusic() {
+  if (!musicGain) return;
+  const c = getAC();
+  musicGain.gain.cancelScheduledValues(c.currentTime);
+  musicGain.gain.linearRampToValueAtTime(0, c.currentTime + 1.5);
+  const nodes = musicNodes.slice();
+  setTimeout(() => {
+    nodes.forEach(n => { try { if (n.stop) n.stop(); } catch (e) { } });
+    musicNodes = [];
+    musicGain = null;
+  }, 1800);
+  musicNodes = [];
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   GLITCH ANIMATION
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function doGlitch(cb) {
+  const flash = document.getElementById('glitch-flash');
+  const s3g   = document.getElementById('s3glitch');
+  let i = 0;
+  const colors = ['rgba(0,212,255,.22)','rgba(124,58,237,.18)','rgba(0,212,255,.28)','rgba(124,58,237,.22)','transparent'];
+  s3g.classList.add('active');
+  const iv = setInterval(() => {
+    flash.style.opacity = '1';
+    flash.style.background = colors[i % colors.length];
+    i++;
+    if (i >= 5) { clearInterval(iv); flash.style.opacity='0'; s3g.classList.remove('active'); if(cb)cb(); }
+  }, 80);
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   TIMELINE ENGINE
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+const TL = [
+  {id:'s1',start:0,    end:5000 },
+  {id:'s2',start:5000, end:10000},
+  {id:'s3',start:10000,end:15500},
+  {id:'s4',start:15500,end:20500},
+  {id:'s5',start:20500,end:25000},
+  {id:'s6',start:25000,end:32000},
+];
+const TOTAL = 32000;
+
+const ANIM_MAP = {
+  s1:[['s1hl',100,'fadeUp',600],['s1person',400,'popIn',700],['s1phone',900,'fadeIn',400],['s1shop',1300,'fadeUp',600]],
+  s2:[['s2b',100,'popIn',700],['s2err',1200,'fadeUp',500],['s2lbl',2000,'fadeUp',600]],
+  s3:[['s3hl',600,'fadeUp',600],['s3c1',800,'popIn',450],['s3c2',980,'popIn',450],['s3c3',1160,'popIn',450],['s3c4',1340,'popIn',450]],
+  s4:[['s4tag',100,'fadeIn',400],['s4c1',250,'popIn',450],['s4c2',400,'popIn',450],['s4c3',550,'popIn',450],['s4c4',700,'popIn',450],['s4bubble',1400,'fadeUp',380]],
+  s5:[['s5hl',100,'fadeUp',600],['s5n1',600,'popIn',480],['s5n2',780,'popIn',480],['s5n3',960,'popIn',480],['s5n4',1400,'slideR',500],['s5n5',1700,'slideR',500],['s5n6',2000,'slideR',500]],
+  s6:[['s6r1',200,'fadeIn',600],['s6r2',350,'fadeIn',600],['s6r3',500,'fadeIn',600],['s6tag',700,'fadeUp',500],['s6logo',950,'popIn',700],['s6tagline',1300,'fadeUp',500],['s6cta',1650,'fadeUp',600],['s6btn',2000,'popIn',700]],
+};
+
+const CSS = {
+  fadeUp: d=>`fadeUp  ${d}ms cubic-bezier(.16,1,.3,1) both`,
+  fadeIn: d=>`fadeIn  ${d}ms ease both`,
+  popIn:  d=>`popIn   ${d}ms cubic-bezier(.34,1.56,.64,1) both`,
+  slideR: d=>`slideR  ${d}ms cubic-bezier(.16,1,.3,1) both`,
+};
+
+let t0=null,timers=[],running=false,doneScenes=new Set();
+
+function resetAll() {
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.anim').forEach(el=>{el.style.animation='';el.style.opacity='';});
+  const lb=document.getElementById('s2load');
+  if(lb){lb.style.transition='none';lb.style.width='0';}
+  document.getElementById('pf').style.width='0';
+  document.getElementById('replay').classList.remove('show');
+  stopMusic();
+  timers.forEach(clearTimeout); timers=[]; doneScenes=new Set();
+}
+
+function trigAnim(el,type,dur){ el.style.animation=CSS[type]?.(dur)||CSS.fadeUp(dur); }
+
+function tick(now) {
+  if(!t0) t0=now;
+  const e=now-t0;
+  document.getElementById('pf').style.width=Math.min(e/TOTAL*100,100)+'%';
+  TL.forEach(sc=>{
+    const el=document.getElementById(sc.id); if(!el)return;
+    if(e>=sc.start&&e<sc.end){
+      if(!el.classList.contains('on')){
+        el.classList.add('on');
+        const off=e-sc.start;
+        (ANIM_MAP[sc.id]||[]).forEach(([eid,delay,type,dur])=>{
+           const t=document.getElementById(eid); if(!t)return;
+           timers.push(setTimeout(()=>trigAnim(t,type,dur),Math.max(delay-off,0)));
+        });
+        if(sc.id==='s2') timers.push(setTimeout(()=>{
+           const lb=document.getElementById('s2load');
+           if(lb){lb.style.transition='width 3s linear';lb.style.width='38%';}
+        },Math.max(200-off,0)));
+        if(sc.id==='s3'&&!doneScenes.has('glitch')){
+           doneScenes.add('glitch');
+           timers.push(setTimeout(()=>doGlitch(),Math.max(200-off,0)));
+        }
+      }
+    } else { el.classList.remove('on'); }
+  });
+  if(e>=TOTAL){
+    document.getElementById('replay').classList.add('show');
+    running=false; stopMusic(); return;
+  }
+  requestAnimationFrame(tick);
+}
+
+function startAd(){
+  if(running)return;
+  running=true; resetAll(); t0=null;
+  startMusic();
+  requestAnimationFrame(tick);
+}
+
+const ss=document.getElementById('startScreen');
+ss.addEventListener('click',()=>{
+  ss.style.transition='opacity .4s'; ss.style.opacity='0';
+  setTimeout(()=>{ss.style.display='none';},420);
+  startAd();
+});
+
+const ttoggle = document.getElementById('ttoggle');
+ttoggle.addEventListener('click', () => {
+  musicON = !musicON;
+  ttoggle.textContent = musicON ? '🎵 Music ON' : '🔇 Music OFF';
+  ttoggle.style.color = musicON ? '' : '#ef4444';
+  if (!musicON) stopMusic();
+  else if (running) startMusic();
+});
+
+document.getElementById('replay').addEventListener('click', ()=>{
+  if(AC && AC.state==='suspended') AC.resume();
+  startAd();
+});
+</script>
+</body>
+</html>
+
+
